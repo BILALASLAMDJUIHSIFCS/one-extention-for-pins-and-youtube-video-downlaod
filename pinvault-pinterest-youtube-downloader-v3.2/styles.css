@@ -1,0 +1,92 @@
+/* PinVault — Floating Download Button & Toast Styles */
+
+#pinvault-floating-btn.pinvault-dl-btn {
+  position: absolute !important;
+  z-index: 2147483647 !important;
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 50% !important;
+  background-color: rgba(17, 17, 17, 0.84) !important;
+  color: #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: scale(0.92) !important;
+  /* Never transition top or left so repositioning never shakes */
+  transition: opacity 0.14s ease, transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+#pinvault-floating-btn.pinvault-dl-btn.pinvault-visible {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: scale(1) !important;
+}
+
+#pinvault-floating-btn.pinvault-dl-btn:hover {
+  background-color: #e60023 !important;
+  transform: scale(1.06) !important;
+  box-shadow: 0 4px 12px rgba(230, 0, 35, 0.4) !important;
+}
+
+#pinvault-floating-btn.pinvault-dl-btn.pinvault-busy {
+  background-color: rgba(17, 17, 17, 0.92) !important;
+  cursor: wait !important;
+}
+
+#pinvault-floating-btn.pinvault-dl-btn.pinvault-done {
+  background-color: #16a34a !important;
+}
+
+#pinvault-floating-btn.pinvault-dl-btn.pinvault-err {
+  background-color: #dc2626 !important;
+}
+
+#pinvault-floating-btn .pinvault-spin {
+  animation: pinvault-rotate 0.8s linear infinite !important;
+}
+
+@keyframes pinvault-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#pinvault-toast.pinvault-toast {
+  position: fixed !important;
+  bottom: 24px !important;
+  left: 50% !important;
+  transform: translateX(-50%) translateY(12px) !important;
+  z-index: 2147483647 !important;
+  padding: 10px 16px !important;
+  border-radius: 999px !important;
+  background: rgba(17, 24, 39, 0.94) !important;
+  color: #ffffff !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.2s ease, transform 0.2s ease !important;
+}
+
+#pinvault-toast.pinvault-toast.show {
+  opacity: 1 !important;
+  transform: translateX(-50%) translateY(0) !important;
+}
+
+#pinvault-toast.pinvault-toast.pinvault-toast-err {
+  background: rgba(185, 28, 28, 0.96) !important;
+}

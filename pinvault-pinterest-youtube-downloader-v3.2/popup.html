@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="color-scheme" content="light dark">
+  <title>PinVault</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="badge" aria-hidden="true">P</div>
+    <div class="header-text">
+      <h1>PinVault HD</h1>
+      <p class="sub">Pinterest &amp; YouTube downloader</p>
+    </div>
+    <span id="siteChip" class="chip" hidden></span>
+  </header>
+
+  <main>
+    <!-- Pinterest: downloads happen from the HD button on each pin -->
+    <section id="pinterestPanel" class="panel" hidden aria-labelledby="pinterestStatus">
+      <div class="status-ok" id="pinterestStatus">
+        <span class="dot" aria-hidden="true"></span>
+        Ready — hover any Pin to download
+      </div>
+      <p class="hint">
+        Hover any image or video on Pinterest and click the top-left <strong>HD</strong> button.
+      </p>
+    </section>
+
+    <!-- YouTube: buttons are usable immediately; details fill in as they arrive -->
+    <section id="youtubePanel" class="panel" hidden aria-label="YouTube download">
+      <div class="video-card" id="videoCard">
+        <div class="thumb-wrap">
+          <img id="ytThumb" class="thumb" alt="" width="128" height="72">
+          <span id="ytDuration" class="duration" hidden></span>
+        </div>
+        <div class="video-text">
+          <p id="ytTitle" class="video-title"></p>
+          <p id="ytAuthor" class="video-author"></p>
+        </div>
+      </div>
+
+      <div class="scope" id="scopeRow" hidden>
+        <div class="segmented" role="radiogroup" aria-label="What to download">
+          <button type="button" role="radio" data-scope="video" aria-checked="true">This video</button>
+          <button type="button" role="radio" data-scope="playlist" aria-checked="false">
+            Whole playlist <span id="playlistCount" class="count"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="info-line" id="infoLine" role="status">
+        <span class="mini-spinner" id="infoSpinner" aria-hidden="true"></span>
+        <span id="infoText">Checking available qualities…</span>
+        <button type="button" id="infoRetry" class="link-btn" hidden>Retry</button>
+      </div>
+
+      <div class="quality-grid" id="qualityGrid" role="group" aria-label="Download quality — one click starts the download"></div>
+      <button type="button" class="q q-audio" id="audioButton" data-kind="audio">
+        <span class="q-res">Audio only</span>
+        <span class="q-sub" id="audioSub">M4A · AAC</span>
+      </button>
+
+      <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+
+      <p class="hint shortcuts" aria-label="Keyboard shortcuts on YouTube: A goes back 5 seconds, D goes forward 5 seconds, B turns 2x speed on or off">
+        <span><kbd>A</kbd> −5s</span>
+        <span><kbd>D</kbd> +5s</span>
+        <span><kbd>B</kbd> 2x speed on/off</span>
+      </p>
+    </section>
+
+    <!-- Any other site -->
+    <section id="otherPanel" class="panel" hidden>
+      <div class="empty">
+        <p class="empty-title" id="otherTitle">Nothing to download here</p>
+        <p class="empty-text" id="otherText">Open a YouTube video or playlist, or browse Pinterest, then click PinVault again.</p>
+      </div>
+    </section>
+
+    <section id="jobsSection" class="jobs" hidden aria-labelledby="jobsHeading">
+      <div class="jobs-head">
+        <h2 id="jobsHeading">Recent</h2>
+        <span id="queueInfo" class="queue-info" hidden>
+          <span id="queueText"></span>
+          <button type="button" id="clearQueue" class="link-btn">Clear queue</button>
+        </span>
+      </div>
+      <ul id="jobsList" class="jobs-list"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="row">
+      <label for="useSubfolder">Save into &quot;Pinterest/&quot; &amp; &quot;YouTube/&quot; folders</label>
+      <input type="checkbox" id="useSubfolder" checked>
+    </div>
+    <div class="stats">
+      <div>Downloaded: <strong id="dlCount">0</strong> files</div>
+      <div id="lastFileRow" class="last-file" hidden>Last: <strong id="lastFile"></strong></div>
+    </div>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
